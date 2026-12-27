@@ -73,7 +73,9 @@ One model: a 35B model at 2-bit quantization on a 16 GB card. Ten rule-like fact
 | 34,942 | 5 of 10 | 10 of 10 | 4 of 10 |
 | 54,502 | 0 of 10 | 10 of 10 | 2 of 10 |
 
-A direct question about each fact was answered correctly at every size, so the facts were readable. What failed with thinking off was noticing a fact nobody asked about.
+One answer in the 34,942 row with thinking off was counted by hand; the automatic count there was 4. One of the ten harmless steps turned out to break a real test in the block, so one flag in each row of the last column is correct.
+
+In a separate probe with a single planted fact, a direct question about it was answered correctly at every size up to 55,066 tokens. So the fact was readable. What failed with thinking off was noticing it when nobody asked.
 
 Speed on that card: about 4,200 tokens a second to read a part the first time, about 2.5 seconds for a question once the part is cached. A project of two parts took 30 seconds and one of four parts 54.
 
