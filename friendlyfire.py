@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
-NAME = "whatelse"
+NAME = "friendlyfire"
 PREFIX = NAME.upper()
 DEFAULT_URL = "http://127.0.0.1:11434/v1"
 DEFAULT_CONTEXT = 32768

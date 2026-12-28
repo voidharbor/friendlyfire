@@ -1,11 +1,11 @@
-# whatelse
+# friendlyfire
 
-What else has to change? `whatelse` shows a finished change to the rest of the project, using a local model, and prints the lines in other files that the change breaks or that have to change with it.
+Your change just hit your own code somewhere else. `friendlyfire` shows a finished change to the rest of the project, using a local model, and prints the lines in other files that the change breaks or that have to change with it.
 
 ```
 $ git diff --stat
  shop/config.py | 2 +-
-$ python3 whatelse.py --model my-model "change the page size from 25 to 40"
+$ python3 friendlyfire.py --model my-model "change the page size from 25 to 40"
 PROJECT CHECK: 1 of 1 parts read, 3 lines found
 deploy/limits.env:2: PROXY_MAX_ITEMS=25
   why: Proxy truncates 40-item pages to 25, silently cutting responses.
@@ -40,17 +40,17 @@ A plain search does part of this job. In the example above every line holds the 
 Needs Python 3.9 or newer and a model server. Git is used when the folder is a git project.
 
 ```
-python3 whatelse.py --model NAME "what the change is for"
+python3 friendlyfire.py --model NAME "what the change is for"
 ```
 
 By default it checks staged and unstaged changes against HEAD, plus new files that git does not ignore. The text in quotes is optional and tells the model what the change is meant to do.
 
 | Option | Environment | Default | |
 |---|---|---|---|
-| `--url URL` | `WHATELSE_URL` | `http://127.0.0.1:11434/v1` | Base address of an OpenAI-style API. The default is a local Ollama. |
-| `--model NAME` | `WHATELSE_MODEL` | none | The model to ask. Required. |
-| `--context N` | `WHATELSE_CONTEXT` | `32768` | The window the server really gives the model, in tokens. |
-| `--key-file FILE` | `WHATELSE_KEY` | none | API key: a file that holds it, or the key itself in the environment. |
+| `--url URL` | `FRIENDLYFIRE_URL` | `http://127.0.0.1:11434/v1` | Base address of an OpenAI-style API. The default is a local Ollama. |
+| `--model NAME` | `FRIENDLYFIRE_MODEL` | none | The model to ask. Required. |
+| `--context N` | `FRIENDLYFIRE_CONTEXT` | `32768` | The window the server really gives the model, in tokens. |
+| `--key-file FILE` | `FRIENDLYFIRE_KEY` | none | API key: a file that holds it, or the key itself in the environment. |
 | `--base REV` | | `HEAD` | Compare with another revision. |
 | `--diff FILE` | | | Check a patch file without applying it. |
 | `--json` | | | Every verified line, which were kept, skipped files and coverage, as one JSON object. |
@@ -113,7 +113,7 @@ With a coding agent, one small task ("change PAGE_SIZE from 25 to 40" in a toy p
 Put a line like this in the agent's instructions:
 
 ```
-After your last edit in a git project, run: python3 /path/to/whatelse.py --max-seconds 60 'the task in a few words'
+After your last edit in a git project, run: python3 /path/to/friendlyfire.py --max-seconds 60 'the task in a few words'
 Open the file of each line it prints. Fix what is real, then run it once more and no more than that.
 Report the line that starts with PROJECT CHECK.
 ```
